@@ -4,9 +4,9 @@ sys.path.insert(0, str(Path(__file__).parent.parent))
 from collections import deque
 from collections import defaultdict
 from aoc import *
-from math import log10,floor
 
-def parseCommands(commands):
+def parseCommands(line):
+    commands = line.split()
     command_functions = []
     for c in commands:
         command = c[1:-1]
@@ -30,20 +30,18 @@ def parseCommands(commands):
     return command_functions
 
 def part1():
-    commands = read_line().split()
-    command_functions = parseCommands(commands)
+    commands = parseCommands(read_line())
     MX_STEPS = 3
-    best = defaultdict(lambda  : 1000)
+    minSteps = defaultdict(lambda : INF)
     total = 0
     seen = set()
-    q = deque()
-    q.append((0,0))
+    q = deque([(0,0)])
     while q:
         num,steps = q.popleft()
-        for command in command_functions:
+        for command in commands:
             new_val = command(num)
-            if steps+1 <= MX_STEPS and best[new_val] > steps+1:
-                best[new_val] = steps+1
+            if steps+1 <= MX_STEPS and minSteps[new_val] > steps+1:
+                minSteps[new_val] = steps+1
                 if new_val not in seen:
                     total+= new_val
                 seen.add(new_val)
@@ -52,22 +50,16 @@ def part1():
 
 
 def part2():
-    def count_digits(num):
-        if num == 0:
-            return 1
-        return floor(log10(num)) + 1
-    commands = read_line().split()
-    command_functions = parseCommands(commands)
-    MX_DIGITS = 4
+    commands = parseCommands(read_line())
+    MX = 9999
     total = 0
     seen = set()
-    q = deque()
-    q.append(0)
+    q = deque([0])
     while q:
         num = q.popleft()
-        for command in command_functions:
+        for command in commands:
             new_val = command(num)
-            if count_digits(new_val) <= MX_DIGITS and new_val not in seen:
+            if new_val <= MX and new_val not in seen:
                 total+= new_val
                 seen.add(new_val)
                 q.append(new_val)

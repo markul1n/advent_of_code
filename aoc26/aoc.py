@@ -6,7 +6,7 @@ from pathlib import Path
 INPUT_FILE = "input.txt"
 EXAMPLE = "example.txt"
 
-
+INF = 10 ** 20
 
 def read_lines(filename: str = INPUT_FILE) -> list[str]:
     """Read all lines, trim each, strip trailing empty lines."""
