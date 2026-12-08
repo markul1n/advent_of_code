@@ -17,10 +17,13 @@ def read_lines(filename: str = INPUT_FILE) -> list[str]:
     return lines
 
 
-def parse_nums(line: str) -> list[int]:
-    """Extract all integers (including negatives optionally) from a line."""
-    # Use findall to preserve signs; original splits on \D+ so no negatives
-    return [int(x) for x in re.findall(r"-?\d+", line)]
+
+def parse_nums(line: str, sep: str | None = None) -> list[int]:
+    """Extract integers, or split by a literal separator when provided."""
+    if sep is None:
+        return [int(x) for x in re.findall(r"-?\d+", line)]
+
+    return [int(part.strip()) for part in line.split(sep) if part.strip()]
 
 
 
